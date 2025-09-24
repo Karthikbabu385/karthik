@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beautiful Static Landing • Ready for S3</title>
+  <meta name="description" content="A clean, responsive static landing page (single file) ready to upload to S3. Includes modern CSS and small JS for interactions." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0f1724; /* deep navy */
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: linear-gradient(135deg,#6ee7b7 0%,#60a5fa 100%);
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Inter',system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.06), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(110,231,183,0.03), transparent),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px;
+    }
+
+    /* container */
+    .wrap{max-width:1100px;margin:0 auto}
+
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#05204a;font-weight:700;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .brand h1{font-size:18px;margin:0}
+    .nav{display:flex;gap:18px;align-items:center}
+    .nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:8px 14px;border-radius:10px}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:34px;align-items:center}
+    .hero h2{font-size:38px;margin:0 0 14px}
+    .lead{color:var(--muted);font-size:16px;margin-bottom:22px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:linear-gradient(90deg,#60a5fa,#6ee7b7);padding:12px 18px;border-radius:11px;border:none;color:#05204a;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+
+    /* feature card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:18px;box-shadow:0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* features list */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+    .feature{padding:18px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+
+    /* mock screenshot */
+    .mock{height:340px;border-radius:12px;background:linear-gradient(180deg, rgba(10,14,20,0.6), rgba(7,10,14,0.2));display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+    .mock .top{display:flex;gap:8px;align-items:center}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.08)}
+    .mock .content{display:flex;gap:12px;align-items:center}
+    .mock .screenshot{flex:1;height:200px;background:linear-gradient(180deg,#06202f, #07203a);border-radius:8px}
+
+    /* footer */
+    footer{margin-top:38px;display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:960px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .mock{height:260px}
+    }
+    @media (max-width:620px){
+      body{padding:18px}
+      .features{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .p-14{padding:14px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">B</div>
+        <div>
+          <h1>BrightStatic</h1>
+          <div class="small muted">Single-file landing • S3 friendly</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#examples">Examples</a>
+        <a class="cta" href="#deploy">Deploy</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section>
+        <h2>Beautiful, minimal, and production-ready — drop in to S3</h2>
+        <p class="lead">A single static HTML file that looks modern on desktop and mobile. No build step required — edit the text, upload <code>index.html</code> to your S3 bucket and turn on static website hosting.</p>
+
+        <div class="card">
+          <div class="small">Quick actions</div>
+          <div style="margin-top:12px" class="cta-row">
+            <button class="btn" onclick="copySnippet()">Copy deploy commands</button>
+            <a class="btn ghost" href="#deploy">How to deploy</a>
+          </div>
+        </div>
+
+        <div id="features" class="features">
+          <div class="feature">
+            <div style="font-weight:700">Zero build</div>
+            <div class="small muted">Just upload a single file to S3 — works with any static host.</div>
+          </div>
+          <div class="feature">
+            <div style="font-weight:700">Responsive</div>
+            <div class="small muted">Grid based layout that adapts from phone to desktop.</div>
+          </div>
+          <div class="feature">
+            <div style="font-weight:700">Accessible</div>
+            <div class="small muted">Semantic markup and sensible color contrast.</div>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="mock card">
+        <div class="top">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <div style="margin-left:auto" class="pill">Preview</div>
+        </div>
+
+        <div class="content">
+          <div style="flex:1">
+            <div style="font-weight:700">Landing headline</div>
+            <div class="small muted" style="margin-top:6px">Short description or tagline that helps visitors understand what you do.</div>
+          </div>
+          <div class="screenshot"></div>
+        </div>
+
+        <div class="small muted">Made for static hosting • small footprint</div>
+      </aside>
+    </main>
+
+    <section id="examples" style="margin-top:28px">
+      <div class="card">
+        <h3 style="margin-top:0">What you get</h3>
+        <ul class="small muted">
+          <li>Single-file HTML ready as <code>index.html</code></li>
+          <li>Responsive layout with modern aesthetics</li>
+          <li>Small embedded CSS, no external build tools</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="deploy" style="margin-top:18px">
+      <div class="card">
+        <h3 style="margin-top:0">Deploy to S3</h3>
+        <ol class="small muted">
+          <li>Save this file as <code>index.html</code>.</li>
+          <li>Create or use an existing S3 bucket (name must be unique).</li>
+          <li>Upload the file and enable static website hosting (Index document: <code>index.html</code>).</li>
+        </ol>
+        <div style="margin-top:12px">
+          <div class="small">CLI quick-copy</div>
+          <pre id="cli" style="user-select:text;padding:10px;border-radius:8px;background:rgba(0,0,0,0.15);overflow:auto;margin-top:8px">aws s3 cp index.html s3://your-bucket-name/ --acl public-read
+aws s3 website s3://your-bucket-name/ --index-document index.html</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="small muted">© BrightStatic — static-ready template</div>
+      <div class="small muted">Built for S3 • Example UI</div>
+    </footer>
+  </div>
+
+<script>
+  function copySnippet(){
+    const txt = document.getElementById('cli').innerText;
+    navigator.clipboard && navigator.clipboard.writeText(txt).then(()=>{
+      alert('CLI commands copied to clipboard!');
+    }).catch(()=>{alert('Copy failed — select and copy manually.')});
+  }
+</script>
+</body>
+</html>
